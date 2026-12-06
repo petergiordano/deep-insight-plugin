@@ -12,18 +12,20 @@ There are two ways to get it. Most people want Path 1.
 Works in claude.ai on the web and in the Claude app on Mac or Windows. No Terminal needed.
 
 1. Download [deep-insight.zip](https://github.com/petergiordano/deep-insight-plugin/raw/main/deep-insight.zip).
-   Don't unzip it. (On a Mac, Safari may unzip it into a `deep-insight` folder. Right-click that folder
-   and choose **Compress "deep-insight"** to get the zip back.)
+   Don't unzip it. Chrome keeps the zip whole. On a Mac, Safari may unzip it into a `deep-insight`
+   folder: right-click that folder and choose **Compress "deep-insight"** to get the zip back.
 2. In Claude, open **Settings**, then **Capabilities**, and check that **Create and edit files** is on
    (older screens call it **Code execution and file creation**). It's on by default on personal plans.
-3. Open **Customize**, then **Skills**. Choose **+**, then **Create skill**, then **Upload a skill**, and pick
-   `deep-insight.zip`. (In the Claude app the sidebar may say **Plugins**; use **Skills** if you see it.)
-4. Make sure **deep-insight** is switched on in the list.
-5. Start a new chat, attach a few documents, and type: `Run Deep Insight on these documents.`
-   Claude should say it's using the Deep Insight skill.
+3. In the left sidebar, open **Plugins** and choose to upload. The page is called **Upload a plugin**.
+4. Pick `deep-insight.zip`. The preview shows the name **deep-insight** and its description. Click **Upload**.
+5. When the page shows **Added**, click **Try in chat**. Attach a few documents and type:
+   `Run Deep Insight on these documents.` Claude should say it's using the Deep Insight skill.
 
-**What you need:** a Claude account with skills. Pro and Max can upload skills. Free accounts may not
-see **Upload a skill** yet. On a Team or Enterprise account, an admin has to allow skills first.
+If your account shows **Customize**, then **Skills** instead of **Plugins**, use that route: **+**, then
+**Create skill**, then **Upload a skill**, and pick the same zip.
+
+**What you need:** a Claude account with skills. Pro and Max can upload skills. Free accounts may not be
+able to upload yet. On a Team or Enterprise account, an admin has to allow skills first.
 
 In a chat, Deep Insight runs its passes over files you attach, or writes a paste-ready prompt you can
 use in NotebookLM, Gemini or ChatGPT. To run it over a whole folder on your computer, use Path 2.
