@@ -1,0 +1,14 @@
+{
+  "name": "deep-insight",
+  "owner": {
+    "name": "Peter Giordano"
+  },
+  "plugins": [
+    {
+      "name": "deep-insight",
+      "source": "./plugins/deep-insight",
+      "description": "The Deep Insight skill and its runner, which runs the passes over a local folder with your own Claude login.",
+      "version": "0.1.5"
+    }
+  ]
+}

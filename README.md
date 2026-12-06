@@ -1,0 +1,59 @@
+# Deep Insight
+
+Get insight out of a pile of documents without getting the average answer. Deep Insight runs several
+narrow passes over your documents. Each pass reads every document for one thing only and pulls
+verbatim quotes into a grid. Then it synthesizes across the grid, so the rare signal in one document
+isn't lost.
+
+There are two ways to get it. Most people want Path 1.
+
+## Path 1: upload the skill (any computer)
+
+Works in claude.ai on the web and in the Claude app on Mac or Windows. No Terminal needed.
+
+1. Download [deep-insight.zip](https://github.com/petergiordano/deep-insight-plugin/raw/main/deep-insight.zip).
+   Don't unzip it. (On a Mac, Safari may unzip it into a `deep-insight` folder. Right-click that folder
+   and choose **Compress "deep-insight"** to get the zip back.)
+2. In Claude, open **Settings**, then **Capabilities**, and check that **Create and edit files** is on
+   (older screens call it **Code execution and file creation**). It's on by default on personal plans.
+3. Open **Customize**, then **Skills**. Choose **+**, then **Create skill**, then **Upload a skill**, and pick
+   `deep-insight.zip`. (In the Claude app the sidebar may say **Plugins**; use **Skills** if you see it.)
+4. Make sure **deep-insight** is switched on in the list.
+5. Start a new chat, attach a few documents, and type: `Run Deep Insight on these documents.`
+   Claude should say it's using the Deep Insight skill.
+
+**What you need:** a Claude account with skills. Pro and Max can upload skills. Free accounts may not
+see **Upload a skill** yet. On a Team or Enterprise account, an admin has to allow skills first.
+
+In a chat, Deep Insight runs its passes over files you attach, or writes a paste-ready prompt you can
+use in NotebookLM, Gemini or ChatGPT. To run it over a whole folder on your computer, use Path 2.
+
+## Path 2: Claude Code on a Mac (optional)
+
+For people who already use Claude Code in Terminal on a Mac. It adds a runner that works through a
+local folder of documents. Windows isn't supported on this path yet; use Path 1.
+
+Start Claude Code in a new empty folder (`mkdir -p ~/di-try && cd ~/di-try && claude`), then paste this
+prompt. It installs Deep Insight, asks before installing anything else, and tells you what's left.
+Paste it again later to update.
+
+```
+Set up Deep Insight for me. Download https://raw.githubusercontent.com/petergiordano/deep-insight-plugin/main/INSTALL-FOR-AI.md with curl and follow it exactly. Use that download, not any copy already on this computer. Ask me before installing anything outside Claude Code, never type a password for me, and tell me plainly what worked and what's left.
+```
+
+Don't have Claude Code yet? See [Claude Code's setup page](https://docs.claude.com/en/docs/claude-code/setup).
+The steps your AI follows are in [INSTALL-FOR-AI.md](INSTALL-FOR-AI.md).
+
+**PDFs on Path 2** need Poppler (`brew install poppler`). Without it, PDFs are skipped and marked
+NOT READ. The install prompt asks you about it.
+
+## Using it
+
+- "Run Deep Insight on these documents. My question is: ..."
+- "Make me a Deep Insight prompt for NotebookLM about ..."
+
+Deep Insight asks what you want to learn, proposes the passes, and waits for your OK before it reads.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
