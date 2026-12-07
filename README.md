@@ -10,6 +10,8 @@ narrow passes over your documents. Each pass reads every document for one thing 
 verbatim quotes into a grid. Then it synthesizes across the grid, so the rare signal in one document
 isn't lost.
 
+> If you think AI is finding your insights, you'll get an answer that sounds right, and you won't know enough to know it's wrong.
+
 There are two ways to get it. Most people want Path 1.
 
 ## Path 1: upload the skill (any computer)
