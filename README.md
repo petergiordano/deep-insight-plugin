@@ -16,6 +16,38 @@ isn't lost.
 
 New to this? [Watch the 99-second install video](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video) first.
 
+## When to use it
+
+A good prompt gets you an answer. Deep Insight gets you one you can defend.
+
+**A well-built prompt with context is enough when**
+- you want a draft, a summary or a first look
+- the facts are stated plainly
+- you can check the answer yourself, or a miss costs little
+
+**You need Deep Insight when you need**
+- every claim tied to a quote you can open, checked against its source
+- the single line in one document out of 30 that a summary drops
+- the evidence against your story, set beside it
+- an answer you'll stand behind in front of a board, a customer or a class
+
+| | A few pages | More than you can reread closely |
+|---|---|---|
+| **You'll defend it** | Read it yourself | **Deep Insight** |
+| **Good enough** | Ask a chat assistant | A notebook or search tool |
+
+**Eight examples where Deep Insight is the best choice**
+- **Pricing call:** 25 customer interviews. Who would pay more, who said they'd leave, and why?
+- **Renewal case:** 30 project documents. What did we do for this customer that no other vendor could?
+- **Due diligence:** a startup's data room. Where do the deck's claims disagree with the contracts and the numbers?
+- **Literature review:** 40 papers. Where do these studies disagree, and what can't each sample support?
+- **Win-loss:** a year of sales call notes. Why do we lose deals?
+- **Survey answers:** 600 free-text responses. What did only a few people say that we should act on?
+- **Competitor teardown:** reviews, release notes and forum posts on three competitors. What do their customers complain about that we could fix?
+- **Repeat incidents:** a year of postmortems. Which cause keeps coming back under different names?
+
+More than 20 files? See **How many files?** under Path 1.
+
 There are two ways to get it. Most people want Path 1.
 
 ## Path 1: upload the skill (any computer)
@@ -43,6 +75,10 @@ If your account shows **Customize**, then **Skills** instead of **Plugins**, use
 
 In a chat, Deep Insight runs its passes over files you attach, or writes a paste-ready prompt you can
 use in NotebookLM, Gemini or ChatGPT. To run it over a whole folder on your computer, use Path 2.
+
+**How many files?** A chat takes up to 20 files. For a bigger pile, don't put it in a large Claude
+Project: past a certain size, a Project switches to searching for passages instead of reading every
+document, and reading every document is the point of Deep Insight. Use a folder instead (Path 2).
 
 ## Path 2: Claude Code on a Mac (optional)
 
