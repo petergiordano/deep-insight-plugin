@@ -125,6 +125,15 @@ its own.
 
 Deep Insight asks what you want to learn, proposes the passes, and waits for your OK before it reads.
 
+## Where the method comes from
+
+Deep Insight runs established research methods with an established AI technique:
+
+- **Qualitative content analysis:** reading a body of text systematically for what it contains.
+- **Framework Analysis** (Ritchie and Spencer, 1994; Gale et al., 2013): read every document for one theme at a time, chart the verbatim quotes in a document-by-theme grid, then interpret across it.
+- **Map-reduce** (Dean and Ghemawat, 2004): the computing method for splitting a big job into many small reads, then combining the results.
+- Related practice: **the Listening Guide** (Gilligan et al., 2003), which reads each text several times, listening for one thing each time.
+
 ## Brand
 
 Logo files, colors and fonts are in [brand/](brand/).
