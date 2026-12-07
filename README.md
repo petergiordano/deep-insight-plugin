@@ -12,6 +12,10 @@ isn't lost.
 
 > If you think AI is finding your insights, you'll get an answer that sounds right, and you won't know enough to know it's wrong.
 
+[![Watch the install video (1:39)](docs/install-video-thumbnail.png)](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video)
+
+New to this? [Watch the 99-second install video](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video) first.
+
 There are two ways to get it. Most people want Path 1.
 
 ## Path 1: upload the skill (any computer)
