@@ -12,9 +12,9 @@ isn't lost.
 
 > If you think AI is finding your insights, you'll get an answer that sounds right, and you won't know enough to know it's wrong.
 
-[![Watch the install video (1:39)](docs/install-video-thumbnail.png)](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video)
+[![Watch the video (1:53)](docs/install-video-thumbnail.png)](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video)
 
-New to this? [Watch the 99-second install video](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video) first.
+New to this? [Watch the two-minute video](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video) first: when to use Deep Insight, eight examples, and how to install it.
 
 ## When to use it
 
