@@ -11,6 +11,12 @@ There are two ways to get it. Most people want Path 1.
 
 Works in claude.ai on the web and in the Claude app on Mac or Windows. No Terminal needed.
 
+**Check your plan first.** You need a paid Claude plan: **Pro or Max**. Uploading your own skill and
+running its quote-checking script both use Claude's code execution, which runs in a sandbox in the
+cloud, and paid plans have it. On the Free plan the upload option may not appear. On a Team or
+Enterprise account (including many school accounts), an admin has to allow skills first. Not sure which
+plan you're on? Open **Settings**, then **Billing**.
+
 1. Download [deep-insight.zip](https://github.com/petergiordano/deep-insight-plugin/raw/main/deep-insight.zip).
    Don't unzip it. Chrome keeps the zip whole. On a Mac, Safari may unzip it into a `deep-insight`
    folder: right-click that folder and choose **Compress "deep-insight"** to get the zip back.
@@ -23,9 +29,6 @@ Works in claude.ai on the web and in the Claude app on Mac or Windows. No Termin
 
 If your account shows **Customize**, then **Skills** instead of **Plugins**, use that route: **+**, then
 **Create skill**, then **Upload a skill**, and pick the same zip.
-
-**What you need:** a Claude account with skills. Pro and Max can upload skills. Free accounts may not be
-able to upload yet. On a Team or Enterprise account, an admin has to allow skills first.
 
 In a chat, Deep Insight runs its passes over files you attach, or writes a paste-ready prompt you can
 use in NotebookLM, Gemini or ChatGPT. To run it over a whole folder on your computer, use Path 2.
