@@ -118,6 +118,29 @@ nlm login
 Then ask for it by name: "Run Deep Insight on this folder **using NotebookLM**." It never switches on
 its own.
 
+## Getting your documents
+
+Deep Insight reads every document you give it, but it can't find one you left out. How you chose the
+pile is part of an answer you can defend, so note where the documents came from and what you left out.
+
+**Export what you already have.** Most piles already exist somewhere: interview or call transcripts
+(Zoom, Otter, Granola), survey answers exported as a CSV (Google Forms, Qualtrics), support tickets, a
+data room, a shared Drive folder (download it as a zip), or the PDFs in a reference manager such as Zotero.
+
+**Save pages from the web.**
+- Path 1: open each page and save it as a PDF (File → Print → Save as PDF), then attach up to 20.
+- Path 2: start Claude Code in an empty folder and paste this prompt, with your links under it. Check
+  the list it gives back, then run Deep Insight on the folder. The link on each file's first line keeps
+  every quote traceable to its page.
+
+```
+Save each of these web pages into this folder as a text file: the page's own words, without menus or ads, one file per link, named by its title, with the link on the first line. Then list the files and tell me any page you couldn't save.
+```
+
+**Find sources you don't have yet.** Google Scholar, your library's databases or Claude's Research mode
+can suggest sources. Choose what goes in yourself, and look on purpose for sources that disagree with
+what you expect.
+
 ## Using it
 
 - "Run Deep Insight on these documents. My question is: ..."
