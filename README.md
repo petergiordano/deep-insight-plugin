@@ -52,6 +52,25 @@ The steps your AI follows are in [INSTALL-FOR-AI.md](INSTALL-FOR-AI.md).
 **PDFs on Path 2** need Poppler (`brew install poppler`). Without it, PDFs are skipped and marked
 NOT READ. The install prompt asks you about it.
 
+### Optional: NotebookLM for very large piles
+
+Skip this unless you're running Deep Insight on a very large pile, such as several hundred long
+documents, where a full read would use up too much of your Claude plan. With this route NotebookLM does
+the bulk reading on Google's side, and Claude checks every quote it returns. The cost: NotebookLM looks
+up passages instead of reading every page, so a "nothing found" is less certain. Below that size, the
+default full read is better.
+
+It needs Path 2, [uv](https://docs.astral.sh/uv/) (`brew install uv`), and the unofficial `nlm` tool,
+which signs in to your Google account:
+
+```
+uv tool install notebooklm-mcp-cli
+nlm login
+```
+
+Then ask for it by name: "Run Deep Insight on this folder **using NotebookLM**." It never switches on
+its own.
+
 ## Using it
 
 - "Run Deep Insight on these documents. My question is: ..."
