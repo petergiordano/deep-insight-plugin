@@ -1,4 +1,9 @@
-# Deep Insight
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/deep-insight-lockup-on-dark.svg">
+    <img src="brand/deep-insight-lockup.svg" alt="Deep Insight" width="360">
+  </picture>
+</h1>
 
 Get insight out of a pile of documents without getting the average answer. Deep Insight runs several
 narrow passes over your documents. Each pass reads every document for one thing only and pulls
@@ -77,6 +82,10 @@ its own.
 - "Make me a Deep Insight prompt for NotebookLM about ..."
 
 Deep Insight asks what you want to learn, proposes the passes, and waits for your OK before it reads.
+
+## Brand
+
+Logo files, colors and fonts are in [brand/](brand/).
 
 ## License
 
