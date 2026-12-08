@@ -148,6 +148,15 @@ what you expect.
 
 Deep Insight asks what you want to learn, proposes the passes, and waits for your OK before it reads.
 
+## Privacy
+
+- Deep Insight collects nothing for its developer: no analytics, no tracking, no server of ours.
+- Your documents go to the AI service you run it in (Anthropic for Claude, Google if you choose the
+  NotebookLM route), under your own account and that service's privacy terms.
+- On Path 2, results stay in a run folder on your computer; delete it to remove them.
+- For interview transcripts, unpublished research or other sensitive material, check your institution's
+  rules first. Details, provider policies and how to delete everything: [PRIVACY.md](PRIVACY.md).
+
 ## Where the method comes from
 
 Deep Insight runs established research methods with an established AI technique:
