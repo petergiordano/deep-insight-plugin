@@ -10,6 +10,12 @@ narrow passes over your documents. Each pass reads every document for one thing 
 verbatim quotes into a grid. Then it synthesizes across the grid, so the rare signal in one document
 isn't lost.
 
+**Deep Insight reads; it doesn't run the numbers.** If your answer is a number you'd calculate from a
+table, use a spreadsheet or your company's data tool. If your answer is in what people wrote, in
+interviews, contracts, notes, reports or open-ended survey answers, use Deep Insight. It will quote a
+number that appears in a document, and a column of free-text answers is a fine pile. It won't total,
+average or trend the rows of a table.
+
 > If you think AI is finding your insights, you'll get an answer that sounds right, and you won't know enough to know it's wrong.
 
 [![Watch the video (1:53)](docs/install-video-thumbnail.png)](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video)
