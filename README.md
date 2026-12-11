@@ -5,6 +5,8 @@
   </picture>
 </h1>
 
+<h3>If you think AI is finding your insights, you'll get an answer that sounds right, and you won't know enough to know it's wrong.</h3>
+
 Get insight out of a pile of documents without getting the average answer. Deep Insight runs several
 narrow passes over your documents. Each pass reads every document for one thing only and pulls
 verbatim quotes into a grid. Then it synthesizes across the grid, so the rare signal in one document
@@ -16,11 +18,11 @@ interviews, contracts, notes, reports or open-ended survey answers, use Deep Ins
 number that appears in a document, and a column of free-text answers is a fine pile. It won't total,
 average or trend the rows of a table.
 
-> If you think AI is finding your insights, you'll get an answer that sounds right, and you won't know enough to know it's wrong.
-
 [![Watch the video (1:53)](docs/install-video-thumbnail.png)](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video)
 
 New to this? [Watch the two-minute video](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video) first: when to use Deep Insight, eight examples, and how to install it.
+
+Prefer to read? [The Deep Insight explainer](https://claude.ai/artifact/MNwgz1PyPS5UUE9pfdY94m) shows where Deep Insight fits next to chat assistants and company data agents, and walks through a test on a 1,000-document pile.
 
 ## When to use it
 
