@@ -5,8 +5,9 @@ these steps in order. This beta is for macOS only.
 
 Rules for every step:
 
-- **Ask before you install anything outside Claude Code.** Ask once, with one short line per tool (Command
-  Line Tools, Poppler), each a yes or no, so each install gets its own yes. The pasted prompt is the
+- **Ask before you install anything outside Claude Code.** Ask at the step that needs each tool (Command
+  Line Tools in step 2 or 5, Poppler in step 6), one short yes-or-no question per tool, so each install
+  gets its own yes. Don't ask again for a tool the user already answered, except before running an installer a second time (step 5). The pasted prompt is the
   user's yes to install the plugin itself, but not to update an existing install.
 - **Never type a password for the user, and never handle their credentials.** Passwords, admin prompts and
   sign-in codes are the user's. Don't ask them to paste one into the chat, and don't repeat one you see.
@@ -18,7 +19,7 @@ Keep your messages plain: say what failed in one line, with no stack traces.
 ## 1. Check where you are
 
 1. **The surface first.** Check whether you can run shell commands here, for example `claude --version`.
-2. If you're ChatGPT, Gemini or NotebookLM, Deep Insight can't be installed here. Tell the user its
+2. If you're ChatGPT, Gemini or Gemini Notebook (formerly NotebookLM), Deep Insight can't be installed here. Tell the user its
    paste-ready prompt mode still works with you: once Deep Insight is in claude.ai or Claude Code, they ask
    it to write a prompt for this AI. Give them the README's Path 1 link below, and stop.
 3. If you can't run commands (for example, you're in a claude.ai chat), stop: don't pretend to install. Send
@@ -63,7 +64,8 @@ claude plugin marketplace update deep-insight
 
 If the update fails because the repo's history changed (earlier testers added it from an older, private
 copy), ask the user, and after a yes run `claude plugin marketplace remove deep-insight`, then add it
-again as above. Any other update failure: stop and say so. The published version is the `deep-insight`
+again as above. If the user says no, stop: report that the old deep-insight entry was kept and nothing
+was installed. Any other update failure: stop and say so. The published version is the `deep-insight`
 plugin's `version` in `<installLocation>/.claude-plugin/marketplace.json`, with `installLocation` from the
 list. If marketplace.json is missing or can't be read, stop and say so.
 
@@ -138,9 +140,11 @@ End with a short, plain message:
   READ").
 - **Checks:** whether the smoke test and the version check passed, or which failed or are still waiting.
 - **Next:** only if this run installed, updated or enabled the plugin, ask the user to restart Claude Code.
-  After the restart, in a new Claude Code session, they run `/deep-insight:deep-insight` and ask it to run
-  its version check: it reports the version of the skill that session loaded. If that isn't the version
-  just installed or updated, restart Claude Code fully: quit it, then open it again.
+  After the restart, in a new Claude Code session, they run `/deep-insight:deep-insight` and ask: "Run
+  your runner's --version check." The skill runs `<its folder>/../../bin/deep-insight --version`, which
+  prints one line starting `deep-insight runner <version> | skill: <folder>`. The version should be the
+  one just installed or updated, and the folder should sit inside the plugin's install path. If either
+  is wrong, restart Claude Code fully: quit it, then open it again.
 - **Try:** a first thing to try, for example "Ask me to run Deep Insight on a folder of documents."
 
 Give a command only when it's a step left for the user to do.

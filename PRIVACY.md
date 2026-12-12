@@ -25,8 +25,9 @@ documents you analyze. Deep Insight never writes into that folder.
   ([Claude Code data usage](https://code.claude.com/docs/en/data-usage)). That's Claude Code, not Deep
   Insight.
 
-**NotebookLM route (optional, Path 2 only).** It runs only when you ask for it by name. It uploads your
-documents to a NotebookLM notebook in your Google account, keeps that notebook, and saves text copies
+**NotebookLM route (optional, Path 2 only).** Google now calls NotebookLM Gemini Notebook; you still ask
+for this route as "using NotebookLM". It runs only when you ask for it by name. It uploads your
+documents to a Gemini Notebook notebook in your Google account, keeps that notebook, and saves text copies
 in `nlm/` in your working folder.
 
 ## Who receives your data
@@ -36,8 +37,8 @@ in `nlm/` in your working folder.
 | **Anthropic** (Claude) | Your documents, questions and results | Always: Claude does the reading |
 | **Public websites** | A plain request for a page, with no sign-in and nothing else sent | Only to check a quote taken from that page |
 | **GitHub** | A download request | When you install or update |
-| **Google** (NotebookLM) | Your documents and the questions asked of them | Only on the NotebookLM route, when you ask for it |
-| **Any service you paste a prompt into** | Whatever you paste | Only when you use a prompt Deep Insight wrote for NotebookLM, Gemini or ChatGPT |
+| **Google** (Gemini Notebook, formerly NotebookLM) | Your documents and the questions asked of them | Only on the NotebookLM route, when you ask for it |
+| **Any service you paste a prompt into** | Whatever you paste | Only when you use a prompt Deep Insight wrote for Gemini Notebook, Gemini or ChatGPT |
 
 Deep Insight sends data to no one else.
 
@@ -47,7 +48,7 @@ Deep Insight sends data to no one else.
 - **Path 2:** delete `deep-insight-plan.md` and each `deep-insight-run-…` folder. If you ran without
   the runner, also delete `passes/`, `pasted/`, `miss-check/`, `quotes.json` and `multi-pass-grid.md`
   from the folder where you started Claude Code.
-- **NotebookLM route:** delete `nlm/` from your working folder, and delete the notebook in NotebookLM.
+- **NotebookLM route:** delete `nlm/` from your working folder, and delete the notebook in Gemini Notebook.
 - **Terminal shortcut:** if you installed it, delete `~/.local/bin/deep-insight`.
 - **The plugin itself:** remove it in Claude (Path 1) or with Claude Code's plugin commands (Path 2).
 
@@ -63,7 +64,7 @@ you use a personal account or a school or work account. Check the provider's own
 | Provider | Personal accounts | School and work accounts |
 |---|---|---|
 | **Anthropic (Claude)** | Training is a setting you choose, under Settings → Privacy. Deleted chats leave Anthropic's systems within 30 days; chats you allow for training can be kept, de-identified, up to 5 years ([training](https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training), [retention](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data)) | Not used for training by default ([commercial terms](https://privacy.claude.com/en/articles/7996868-is-my-data-used-to-train-anthropic-s-models)) |
-| **Google (NotebookLM, now called Gemini Notebook; Gemini)** | Not used for training unless you give feedback ([NotebookLM privacy](https://support.google.com/notebooklm/answer/16164461)); for the Gemini app, see [Gemini privacy](https://support.google.com/gemini/answer/13594961) | For Google Workspace and Workspace for Education users, NotebookLM content isn't reviewed by people or used for training ([NotebookLM privacy](https://support.google.com/notebooklm/answer/16164461)) |
+| **Google (NotebookLM, now called Gemini Notebook; Gemini)** | Not used for training unless you give feedback ([Gemini Notebook privacy](https://support.google.com/notebooklm/answer/16164461)); for the Gemini app, see [Gemini privacy](https://support.google.com/gemini/answer/13594961) | For Google Workspace and Workspace for Education users, Gemini Notebook content isn't reviewed by people or used for training ([Gemini Notebook privacy](https://support.google.com/notebooklm/answer/16164461)) |
 | **OpenAI (ChatGPT)** | Used for training by default; turn off "Improve the model for everyone" ([data controls](https://help.openai.com/en/articles/7730893-data-controls-faq)) | Business, Enterprise and Edu aren't used for training by default ([data controls](https://help.openai.com/en/articles/7730893-data-controls-faq)) |
 
 Checked on 2026-12-07. Providers change these terms; their pages are the authority, not this one.
