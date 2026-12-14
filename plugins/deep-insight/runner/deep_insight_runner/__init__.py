@@ -2,7 +2,7 @@
 
 # The one version (spec 6A.4) for the runner, the plugin and the claude.ai zip; build_plugin.py
 # stamps it into every manifest. Bump it on every release.
-__version__ = '0.1.5'
+__version__ = '0.1.6'
 
 
 def main(argv=None) -> int:

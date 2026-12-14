@@ -19,7 +19,8 @@ So split the question into narrow **passes**. Each pass reads *every* document f
 *one* thing only and returns verbatim quotes. The results form a grid of passes ×
 documents. Synthesis comes last and reads across that grid, so the edges are
 counted alongside the averages. (In research this is qualitative content analysis.
-In LLM work it's called map-reduce extraction. A fuller harness version
+In computing, splitting a big job into many small reads and then combining
+the results is called map-reduce. A fuller harness version
 exists but isn't public.)
 
 ## Rules that make it work
@@ -116,7 +117,7 @@ document. Build it from where the quote was actually found:
 | PDF | `file:///…/doc.pdf#page=N`, or the URL + `#page=N` |
 | Local text, Markdown, code | `/abs/path:line` (clickable in Claude Code) plus a `file://` link |
 | Google Doc, Notion and similar | the document URL + "no passage link for this source; search for the quote". Never fake a deep link. |
-| Pasted text, NotebookLM sources | the title + location, marked "no link available" |
+| Pasted text, Gemini Notebook sources | the title + location, marked "no link available" |
 
 **The script does the checking where code can run.** `scripts/check_quotes.py`
 in this skill's folder reads a quote list and returns the Receipts table: for
@@ -131,13 +132,13 @@ and record the result with that method.
 
 ## Step 1: Pick the mode by what Pete wants
 
-- **He wants a prompt to use elsewhere** (NotebookLM, Gemini, ChatGPT, a Claude
+- **He wants a prompt to use elsewhere** (Gemini Notebook or NotebookLM, Gemini, ChatGPT, a Claude
   project, a text replacement): **Mode A**.
 - **He wants the analysis done now** on attached files, project knowledge, pasted
   text, or a folder or URLs this session can read: **Mode B**.
-- **He wants it run in NotebookLM** ("use NotebookLM", "load these into a
+- **He wants it run in Gemini Notebook, formerly NotebookLM** ("use NotebookLM", "use Gemini Notebook", "load these into a
   notebook", or he names a notebook) and this is Claude Code with `nlm`
-  installed: **Mode B, NotebookLM route** (below). Only when he asks; never
+  installed: **Mode B, Gemini Notebook route** (below). Only when he asks; never
   because `nlm` happens to be signed in. Outside Claude Code, use Mode A.
 
 **Ask for the goal first**: "What's your goal?", meaning what Pete wants to do
@@ -168,7 +169,7 @@ GOAL when he has no goal). Leave the `[...]` markers where he
 didn't; the prompt tells the receiving model to stop and ask for them. Hand it back in one
 fenced block, then add only the surface note that applies:
 
-- **NotebookLM** is the best fit, because its answers are grounded and cited. It
+- **Gemini Notebook** is the best fit, because its answers are grounded and cited. It
   may sample rather than read everything, so watch for PARTIAL rows and a short
   document list. On big notebooks, run each pass in batches of about 15 sources.
 - **ChatGPT and Claude projects** retrieve passages, not whole files, on large
@@ -176,10 +177,10 @@ fenced block, then add only the surface note that applies:
 - **Gemini long context** can hold a whole corpus if it fits. Keep it to one pass
   per turn even then.
 
-For a surface with a small prompt limit, such as NotebookLM's chat box, use
+For a surface with a small prompt limit, such as Gemini Notebook's chat box, use
 the short version below (a short prompt you can save as a text replacement, 721 characters, with the same stages
 and states and the quote-per-finding rule, minus the self-checks, the edge warning,
-batching and receipt links, which don't fit the 724-character limit; NotebookLM's
+batching and receipt links, which don't fit the 724-character limit; Gemini Notebook's
 own citations stand in for receipts there):
 
 ```
@@ -370,7 +371,7 @@ If that file isn't there (on claude.ai, say), follow the steps below.
    Pete expects. Anything you can't read is NOT READ, with a row in every pass.
    Pasted text has no path; in Claude Code, save it to `pasted/<title>.txt` in
    the working folder so the script can check it, and keep its receipt as "no
-   link available". A source you can read but can't save (a NotebookLM source,
+   link available". A source you can read but can't save (a Gemini Notebook source,
    say) gets no copy; its quotes are checked by model re-read.
 2. **Baseline.** In chat and in Claude Code it runs before the pass list is
    shown. The `deep-insight run` command (SPEC-DI-08) runs it first instead,
@@ -544,16 +545,16 @@ the cap on workers (if it was 1, say the run was effectively serial), and any
 batch that needed attempt 2. Then the synthesis,
 then the baseline comparison.
 
-## Mode B, NotebookLM route (Claude Code only)
+## Mode B, Gemini Notebook route (Claude Code only)
 
-Claude loads the documents into a NotebookLM notebook with Pete's `nlm`
-command-line tool, NotebookLM extracts each pass batch by batch, and Claude
+Claude loads the documents into a Gemini Notebook notebook with Pete's `nlm`
+command-line tool, Gemini Notebook extracts each pass batch by batch, and Claude
 checks, fills gaps and synthesizes. Everything in Mode B holds unless a step
 below replaces it. `nlm` is unofficial. Fall back to Mode A, in one line, only
 when `nlm` is missing or signed out, or the account check fails. Every other
 failure has its own recovery in the steps below, and the run goes on.
 
-NotebookLM answers from passages it retrieves, not from a full read. A quote it
+Gemini Notebook answers from passages it retrieves, not from a full read. A quote it
 returns is a candidate the quote check proves; its silence on a document is not
 rule 4's full read. So batches stay small, and the miss check is heavier and
 done by Claude reading the full text (step 8). Say this in the report.
@@ -571,7 +572,7 @@ done by Claude reading the full text (step 8). Say this in the report.
    and run `nlm share status <nb> --profile <p>`; tell him who else can see it.
    Add sources one per call: `nlm source add <nb> --file <path> | --url <url> |
    --drive <id> --type <type>` with `--wait --profile <p>`. A local file type
-   NotebookLM rejects (`.html`, say) goes in as text: extract its readable text,
+   Gemini Notebook rejects (`.html`, say) goes in as text: extract its readable text,
    save it as that source's copy, and add it with `--text "$(cat <copy>)"
    --title "<file name>"`. Retry a failed add once after 30 seconds; a source that still fails stays in the list with
    `"source_id": ""` and `"status": "failed"`, and `nlm_pass.py` makes it NOT
@@ -603,11 +604,11 @@ done by Claude reading the full text (step 8). Say this in the report.
    --notebook <nb> --sources nlm/sources.json --pass <PASS> --batch <N>
    --prompt-file <file> --write-docs passes/<PASS>-b<N>.docs --out
    passes/<PASS>-b<N>.a<attempt>.json`. It sends one query limited to that
-   batch, saves NotebookLM's raw answer beside the attempt, and writes Mode B's
+   batch, saves Gemini Notebook's raw answer beside the attempt, and writes Mode B's
    worker file: one row per batch document, QUOTES or NONE FOUND. It exits 1
    with no file when the query fails. Then run `check_batch.py` as in Mode B
    step 4 (with `--docs passes/<PASS>-b<N>.docs`), attempt 2 on failure (add
-   `--timeout 300` if attempt 1 timed out), NOT READ after that. Run up to 10 queries at once. If NotebookLM starts
+   `--timeout 300` if attempt 1 timed out), NOT READ after that. Run up to 10 queries at once. If Gemini Notebook starts
    refusing (quota or rate limit), stop sending, list the finished cells, mark
    the rest NOT READ, and offer Pete Mode A's prompt for exactly those, or a
    resume later from `sources.json` and the attempt files.
@@ -620,14 +621,14 @@ done by Claude reading the full text (step 8). Say this in the report.
    - Mode B step 6, but sample **at least 5 NONE FOUND cells per pass, or
      20%, whichever is larger** (all when fewer). Each miss-check worker is a
      fresh Claude subagent with one pass definition and the full saved copies
-     of its sampled documents, never NotebookLM's answers. A pass with a
+     of its sampled documents, never Gemini Notebook's answers. A pass with a
      confirmed miss is offered a re-run on Claude workers over the saved
      copies (Mode B's ordinary branch).
 9. **Grid, edge check, synthesis, baseline comparison:** Mode B steps 7–10.
 10. **Report** as Mode B, adding: the profile and verified email, the notebook
     URL (the notebook is kept), where `nlm/` is and that it holds full copies
     of the sources (delete it when done if the material is sensitive), sources
-    NOT READ after retry, and that NONE FOUND cells rest on NotebookLM
+    NOT READ after retry, and that NONE FOUND cells rest on Gemini Notebook
     retrieval plus a sampled full-read check.
 
 The pass prompt, one per pass and batch:
