@@ -130,8 +130,8 @@ uv tool install notebooklm-mcp-cli
 nlm login
 ```
 
-Then ask for it by name: "Run Deep Insight on this folder **using NotebookLM**." The skill still knows
-Gemini Notebook by its old name. It never switches on its own.
+Then ask for it by name: "Run Deep Insight on this folder **using Gemini Notebook** (or NotebookLM)."
+It never switches on its own.
 
 ## Getting your documents
 
@@ -162,7 +162,7 @@ what you expect.
 ## Using it
 
 - "Run Deep Insight on these documents. My question is: ..."
-- "Make me a Deep Insight prompt for NotebookLM about ..."
+- "Make me a Deep Insight prompt for Gemini Notebook (or NotebookLM) about ..."
 
 Deep Insight asks what you want to learn, proposes the passes, and waits for your OK before it reads.
 

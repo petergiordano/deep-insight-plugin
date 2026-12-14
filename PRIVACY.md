@@ -25,8 +25,8 @@ documents you analyze. Deep Insight never writes into that folder.
   ([Claude Code data usage](https://code.claude.com/docs/en/data-usage)). That's Claude Code, not Deep
   Insight.
 
-**NotebookLM route (optional, Path 2 only).** Google now calls NotebookLM Gemini Notebook; you still ask
-for this route as "using NotebookLM". It runs only when you ask for it by name. It uploads your
+**Gemini Notebook route (optional, Path 2 only).** Gemini Notebook was called NotebookLM until July 2026,
+and asking for "using NotebookLM" still works. It runs only when you ask for it by name. It uploads your
 documents to a Gemini Notebook notebook in your Google account, keeps that notebook, and saves text copies
 in `nlm/` in your working folder.
 
@@ -37,7 +37,7 @@ in `nlm/` in your working folder.
 | **Anthropic** (Claude) | Your documents, questions and results | Always: Claude does the reading |
 | **Public websites** | A plain request for a page, with no sign-in and nothing else sent | Only to check a quote taken from that page |
 | **GitHub** | A download request | When you install or update |
-| **Google** (Gemini Notebook, formerly NotebookLM) | Your documents and the questions asked of them | Only on the NotebookLM route, when you ask for it |
+| **Google** (Gemini Notebook, formerly NotebookLM) | Your documents and the questions asked of them | Only on the Gemini Notebook route, when you ask for it |
 | **Any service you paste a prompt into** | Whatever you paste | Only when you use a prompt Deep Insight wrote for Gemini Notebook, Gemini or ChatGPT |
 
 Deep Insight sends data to no one else.
@@ -48,7 +48,7 @@ Deep Insight sends data to no one else.
 - **Path 2:** delete `deep-insight-plan.md` and each `deep-insight-run-…` folder. If you ran without
   the runner, also delete `passes/`, `pasted/`, `miss-check/`, `quotes.json` and `multi-pass-grid.md`
   from the folder where you started Claude Code.
-- **NotebookLM route:** delete `nlm/` from your working folder, and delete the notebook in Gemini Notebook.
+- **Gemini Notebook route:** delete `nlm/` from your working folder, and delete the notebook in Gemini Notebook.
 - **Terminal shortcut:** if you installed it, delete `~/.local/bin/deep-insight`.
 - **The plugin itself:** remove it in Claude (Path 1) or with Claude Code's plugin commands (Path 2).
 
