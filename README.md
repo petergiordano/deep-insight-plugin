@@ -20,9 +20,12 @@ average or trend the rows of a table.
 
 [![Watch the video (1:53)](docs/install-video-thumbnail.png)](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video)
 
-New to this? [Watch the two-minute video](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video) first: when to use Deep Insight, eight examples, and how to install it.
+Using Claude? [Watch the two-minute video](https://github.com/petergiordano/deep-insight-plugin/releases/tag/install-video) first: when to use Deep Insight, eight examples, and how to install it.
 
 Prefer to read? [The Deep Insight explainer](https://claude.ai/artifact/MNwgz1PyPS5UUE9pfdY94m) shows where Deep Insight fits next to chat assistants and company data agents, and walks through a test on a 1,000-document pile.
+
+**Using Codex on a Mac?** [Try the experimental Codex plugin](CODEX-INSTALL.md) without Claude.
+Use made-up examples or public test files only. Keep private documents out of this preview.
 
 ## When to use it
 
@@ -58,7 +61,7 @@ Path 1 takes up to 20 files in a chat. The interviews, project documents and pap
 piles than that, and so is a data room or a year of notes or postmortems: run those on Path 2, or try
 Path 1 first on 20 of them. See **How many files?** under Path 1.
 
-There are two ways to get it. Path 1 needs no Terminal and suits a pile of up to 20 files. Path 2
+Claude offers two ways to get it. Path 1 needs no Terminal and suits a pile of up to 20 files. Path 2
 reads a whole folder on a Mac, for anything bigger.
 
 ## Path 1: upload the skill (any computer)
@@ -106,6 +109,13 @@ Set up Deep Insight for me. Download https://raw.githubusercontent.com/petergior
 
 Don't have Claude Code yet? See [Claude Code's setup page](https://docs.claude.com/en/docs/claude-code/setup).
 The steps your AI follows are in [INSTALL-FOR-AI.md](INSTALL-FOR-AI.md).
+
+**macOS privacy prompts.** If macOS asks whether the app you run Claude Code in (Terminal, Ghostty
+or another) can access files in your Documents, Desktop or Downloads folder, choose **Allow** for
+the folder you want read, or Deep Insight can't open it.
+
+If you already chose **Don't Allow**, turn that app on in **System Settings**, then **Privacy &
+Security**, then **Files & Folders**, and try again.
 
 **File types on Path 2:** the runner reads text (`.txt`), Markdown (`.md`), web pages (`.html`) and
 PDFs. It skips every other type and marks it NOT READ, so save Word files, CSV exports and transcript
@@ -164,14 +174,19 @@ what you expect.
 - "Run Deep Insight on these documents. My question is: ..."
 - "Make me a Deep Insight prompt for Gemini Notebook (or NotebookLM) about ..."
 
-Deep Insight asks what you want to learn, proposes the passes, and waits for your OK before it reads.
+If you have a broad goal, Deep Insight asks one short question and waits for your answer.
+You can keep the scope broad or name a comparison. If you already have a question, it keeps
+your wording. Edit the question and proposed passes in the plan before approving the full run.
+
+Planning can send filenames and excerpts to your provider before you approve the run.
+For the Codex preview, keep your question, filenames and documents public or made up.
 
 ## Privacy
 
 - Deep Insight collects nothing for its developer: no analytics, no tracking, no server of ours.
-- Your documents go to the AI service you run it in (Anthropic for Claude, Google if you choose the
+- Your documents go to the AI service you use (Anthropic for Claude, OpenAI for Codex, Google for the
   Gemini Notebook route), under your own account and that service's privacy terms.
-- On Path 2, results stay in a run folder on your computer; delete it to remove them.
+- Path 2 and Codex save local copies in the run folder. Deleting it removes those copies only.
 - For interview transcripts, unpublished research or other sensitive material, check your institution's
   rules first. Details, provider policies and how to delete everything: [PRIVACY.md](PRIVACY.md).
 

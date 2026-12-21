@@ -215,9 +215,12 @@ WIDEN_EXAMPLE = {'SURPRISES': 'anything unexpected, extreme or rare, read broadl
                  'DISCONFIRMING': 'anything that weakens the hypothesis or offers another explanation, read broadly'}
 
 
-def rerun_command(run_dir: Path, pass_name: str, widen: Optional[str] = None) -> str:
+def rerun_command(run_dir: Path, pass_name: str, widen: Optional[str] = None,
+                  provider: str = 'claude') -> str:
     """A command that pastes and runs as is: no optional-syntax brackets, every argument quoted."""
-    line = f'deep-insight rerun {shlex.quote(str(run_dir))} --pass {pass_name}'
+    from .rules import command as runner_command
+    command = runner_command(provider)
+    line = f'{command} rerun {shlex.quote(str(run_dir))} --pass {pass_name}'
     return line + (f' --widen {shlex.quote(widen)}' if widen else '')
 
 
@@ -369,9 +372,13 @@ def run_record(ctx: Ctx) -> List[str]:
              f'- Run folder: {code_span(ctx.run_dir)}',
              f'- Plan as run: plan.md, sha256 {plain(getattr(plan, "sha256", "") or sha256_file(ctx.run_dir / "plan.md"))}']
     if eng is not None:
-        lines.append(f'- Account: {plain(eng.payer)}' +
-                     (f' (sign-in method {plain(eng.auth_method)})' if eng.auth_method else ''))
-        lines.append(f'- Claude CLI version: {plain(eng.version)}')
+        if getattr(eng, 'provider', None) == 'codex':
+            lines.append('- Account: ChatGPT sign-in (billing unverified)')
+        else:
+            lines.append(f'- Account: {plain(eng.payer)}' +
+                         (f' (sign-in method {plain(eng.auth_method)})' if eng.auth_method else ''))
+        label = 'Codex' if getattr(eng, 'provider', 'claude') == 'codex' else 'Claude'
+        lines.append(f'- {label} CLI version: {plain(eng.version)}')
         lines += [f'- Notice: {plain(n)}' for n in eng.notices]
     return lines + ['']
 
@@ -455,14 +462,15 @@ def opening(ctx: Ctx) -> List[str]:
     for p, m in misses.items():
         if m and m.get('failed'):
             reasons.setdefault(p, 'its miss check failed')
+    provider = getattr(ctx.engine, 'provider', 'claude')
     for p in passes:
         why = reasons.get(p, 'on request')
         if not re.fullmatch(r'[A-Za-z0-9_-]+', str(p)):   # a pass name code can't put in a command safely
             lines.append(f'- pass {plain(p)}: no command offered (its name is not letters, digits, - or _)')
             continue
-        lines.append(f'- {code_span(rerun_command(ctx.run_dir, p))} ({why})')
+        lines.append(f'- {code_span(rerun_command(ctx.run_dir, p, provider=provider))} ({why})')
         if p in EDGE_PASSES:
-            lines.append(f'  - widened, an example to edit: {code_span(rerun_command(ctx.run_dir, p, WIDEN_EXAMPLE[p]))}')
+            lines.append(f'  - widened, an example to edit: {code_span(rerun_command(ctx.run_dir, p, WIDEN_EXAMPLE[p], provider))}')
     return lines + ['']
 
 
@@ -709,7 +717,8 @@ def details(ctx: Ctx) -> List[str]:
     start = timings.get('start')
     lines = ['## Run details', '']
     if eng is not None:
-        lines.append(f'- Account: {plain(eng.payer)}')
+        lines.append('- Account: ChatGPT sign-in (billing unverified)' if getattr(eng, 'provider', None) == 'codex'
+                     else f'- Account: {plain(eng.payer)}')
     if plan is not None:
         lines.append('- Models: ' + ', '.join(f'{plain(k)}={plain(v)}' for k, v in plan.models.items()))
         lines.append(f'- Sample seed: {plain(plan.seed)}')
@@ -726,6 +735,9 @@ def details(ctx: Ctx) -> List[str]:
     flat = ', '.join(f'{plain(k)} {plain(v)}' for k, v in usage.items() if isinstance(v, (int, float, str)))
     pay = ('on a subscription this is plan usage, not a charge'
            if eng is None or eng.mode != 'api_key' else 'billed to the API key from the environment')
+    if getattr(eng, 'provider', None) == 'codex':
+        lines.append(f'- Usage: {flat or "not recorded"} (ChatGPT sign-in; charges are not measured here)')
+        return lines + ['']
     lines.append(f'- Usage: {flat or "not recorded"} (an estimate at API rates, from the CLI\'s own JSON; {pay})')
     return lines + ['']
 

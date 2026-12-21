@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "deep-insight",
+  "version": "0.1.7-beta.1",
+  "description": "Read local documents in narrow passes with isolated Codex threads and check exact quotes."
+}

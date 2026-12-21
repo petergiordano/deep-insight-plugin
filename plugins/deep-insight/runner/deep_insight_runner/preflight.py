@@ -191,3 +191,26 @@ def run(use_api_key: bool, parent_env: Optional[Mapping[str, str]] = None, out=N
                     auth_method=auth_method, key_source=key_source, notices=notices)
     model_gateway.configure(engine)
     return engine
+
+
+def select(args, planned=None):
+    """Bind this process to the explicitly selected provider before any model call."""
+    import sys
+    from .contracts import PlanRefused, UsageError
+
+    provider = getattr(args, 'engine', 'claude')
+    if planned is not None and provider != planned:
+        raise PlanRefused(f'This plan requires --engine {planned} before the command. '
+                          'Create a new plan to change engines.')
+    if provider == 'codex':
+        if args.use_api_key:
+            raise UsageError('--use-api-key is incompatible with Codex. Use ChatGPT sign-in.')
+        from . import codex_engine
+        engine = codex_engine.preflight()
+        if engine.provider != provider or engine.mode != 'subscription' or engine.auth_method != 'chatgpt':
+            raise EnvironmentMissing('Codex requires a verified ChatGPT sign-in.')
+        model_gateway.configure(engine)
+        return engine
+    if provider != 'claude':
+        raise UsageError('Unknown engine')
+    return run(args.use_api_key, os.environ, sys.stderr)

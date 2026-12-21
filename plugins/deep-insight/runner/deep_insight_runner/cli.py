@@ -37,11 +37,14 @@ def _count(value: str) -> int:
     return n
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser(*, codex_only=False) -> argparse.ArgumentParser:
     top = argparse.ArgumentParser(
         prog='deep-insight',
         description='Deep Insight runner: plan narrow passes over a folder of documents, then run them '
-                    'with your own claude login. Code runs the loop; the model only extracts and writes.')
+                    'with Claude or Codex. Code runs the loop; the model only extracts and writes.')
+    top.add_argument('--engine', choices=('codex',) if codex_only else ('claude', 'codex'),
+                     default='codex' if codex_only else 'claude',
+                     help='model provider for plan, run and rerun (default: %(default)s)')
     top.add_argument('--version', action='store_true',
                      help='print the runner version, the skill folder in use, its SKILL.md sha256 and '
                           'rules digest (no model call), then exit')
@@ -123,9 +126,9 @@ def utf8_console() -> None:
                 pass
 
 
-def main(argv: Optional[List[str]] = None) -> int:
+def main(argv: Optional[List[str]] = None, *, codex_only=False) -> int:
     utf8_console()
-    parser = build_parser()
+    parser = build_parser(codex_only=codex_only)
     args = parser.parse_args(argv)
     if args.version:
         return version_line()

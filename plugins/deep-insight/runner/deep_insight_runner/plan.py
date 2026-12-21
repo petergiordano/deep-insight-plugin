@@ -7,6 +7,7 @@ plan. `plan` extracts in memory only (CONTRACT.md item 13) and writes nothing bu
 from __future__ import annotations
 
 import os
+import shlex
 import re
 import sys
 from pathlib import Path
@@ -14,8 +15,8 @@ from typing import Dict, List, Optional
 
 from . import inventory as inventory_mod
 from .synthesis import fenced
-from . import model_gateway, planfile, preflight
-from .contracts import (FIXED_PASSES, RESERVED_PASS, SCHEMAS, GoalPart, InfraFailure, PassSpec, UsageError,
+from . import model_gateway, planfile, preflight, rules as rules_mod
+from .contracts import (CODEX_MODEL, DEFAULT_CAP, FIXED_PASSES, RESERVED_PASS, SCHEMAS, GoalPart, InfraFailure, PassSpec, UsageError,
                         call_id)
 
 MAX_CUSTOM = 5          # 8 passes at most, 3 of them fixed
@@ -50,6 +51,10 @@ def planner_prompt(rules, goal: Optional[str], question: Optional[str], hypothes
         '- goal_parts: split the goal into parts. kind "claim" for a part the goal asserts, "aim" for a part',
         '  it wants explained. Give ids P1, P2, ... With no goal, return no parts.',
         '- question: the question the analysis answers (write one from the goal when none is given).',
+        '  Keep a supplied question unchanged. Design the passes around it while preserving the larger goal.',
+        '  If the goal requires external data or statistical analysis, collect only the evidence these',
+        '  documents can supply. Name the missing comparison in the relevant goal part. For a comparison',
+        '  over time, collect dates with the relevant passages without assuming a direction of change.',
         '- hypothesis: a goal that claims X gives the hypothesis X; one that claims nothing, or no goal,',
         '  gives "none, exploratory".',
         '- hypothesis_parts: when the hypothesis makes more than one claim ("A raised X and B lowered Y"),',
@@ -222,15 +227,16 @@ def main(args) -> int:
     # The inventory is part of the input check: an unlistable subfolder refuses here, before the
     # pre-flight calls Claude (review r7.3 P2).
     inv = inventory_mod.build(folder, expected=expected, skill_dir=skill)
-    engine = preflight.run(args.use_api_key, os.environ, sys.stderr)
+    engine = preflight.select(args)
     if not inv.pdftotext and any(d.type == 'pdf' for d in inv.documents):
         print('warning: pdftotext is not installed, so PDFs are NOT READ (install poppler to read them)',
               file=sys.stderr)
 
     prompt = planner_prompt(rules, args.goal, args.question, args.hypothesis, inv)
     reply = None
+    planner = CODEX_MODEL if engine.provider == 'codex' else 'opus'
     for attempt in (1, 2):
-        reply = model_gateway.call_model(call_id('plan', '-', '-', attempt), 'opus', prompt,
+        reply = model_gateway.call_model(call_id('plan', '-', '-', attempt), planner, prompt,
                                          SCHEMAS['PlanDraft'], engine=engine)
         if reply.ok:
             break
@@ -259,7 +265,8 @@ def main(args) -> int:
     else:
         expected_text = planfile.CORPUS
     baseline = (len(inv.documents) > BASELINE_THRESHOLD) and not args.no_baseline
-    text = planfile.render(folder=folder, inventory=inv, expected_text=expected_text, rules_digest=rules.digest,
+    text = planfile.render(provider=engine.provider, cap=2 if engine.provider == 'codex' else DEFAULT_CAP,
+                           folder=folder, inventory=inv, expected_text=expected_text, rules_digest=rules.digest,
                            goal=_one_line(args.goal) or None, goal_parts=parts, question=question,
                            question_given=q_given, hypothesis=hypothesis, hypothesis_given=h_given,
                            baseline=baseline, passes=passes, unresolved=unresolved, hypothesis_parts=hyp_parts)
@@ -291,5 +298,6 @@ def main(args) -> int:
             print(f'- {u}')
         print('`run` refuses this plan until you fix each one (merge or drop parts or passes, give each '
               'part a pass of its own) and empty the ## Unresolved list.')
-    print(f'Next: review and edit the plan, then run it: deep-insight run {out}')
+    command = rules_mod.command(engine.provider)
+    print(f'Next: review and edit the plan, then run it: {command} run {shlex.quote(str(out))}')
     return 0

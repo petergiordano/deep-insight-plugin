@@ -8,7 +8,7 @@
       "name": "deep-insight",
       "source": "./plugins/deep-insight",
       "description": "The Deep Insight skill and its runner, which runs the passes over a local folder with your own Claude login.",
-      "version": "0.1.6"
+      "version": "0.1.7-beta.1"
     }
   ]
 }

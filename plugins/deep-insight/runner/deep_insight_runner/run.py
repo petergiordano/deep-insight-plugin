@@ -9,7 +9,6 @@ started but couldn't finish its records or its report.
 from __future__ import annotations
 
 import os
-import sys
 import time
 from concurrent.futures import wait as futures_wait
 from datetime import datetime
@@ -62,7 +61,7 @@ def run_record(plan, engine, skill_dir: Path, cap: int, start: float) -> Dict[st
             'rules_digest': rules.digest,
             'rules_path': str(rules.path), 'inventory_digest': plan.inventory_digest,
             'scripts_sha256': checkers.script_hashes(skill_dir),
-            'account': engine.payer, 'engine': {'claude': engine.claude, 'version': engine.version,
+            **engine.account_record(), 'engine': {'provider': engine.provider, engine.provider: engine.claude, 'version': engine.version,
                                                 'mode': engine.mode, 'auth_method': engine.auth_method,
                                                 'key_source': engine.key_source},
             'notices': list(engine.notices), 'models': dict(plan.models), 'cap': cap, 'seed': plan.seed,
@@ -126,7 +125,10 @@ def _execute(plan, engine, run_dir: Path, skill_dir: Path, cap: int, skill_layou
     (run_dir / 'dispatch.jsonl').touch()
     state = RunState(plan, run_dir, skill_dir, sched)
     say(f'plan accepted: {plan.path}')
-    say(f'billed to: {engine.payer}')                                    # L-1, never the key itself
+    if engine.provider == 'codex':
+        say('engine: Codex, ChatGPT sign-in (billing unverified)')
+    else:
+        say(f'billed to: {engine.payer}')                                    # L-1, never the key itself
     from .inventory import pdftotext_used
     used = pdftotext_used()                                                # L-2, R5b: only if a PDF was read
     if used:
@@ -209,6 +211,6 @@ def main(args) -> int:
     if run_dir == folder or folder in run_dir.parents:
         raise UsageError(f'--out {run_dir} is inside the evidence folder {folder}; choose a folder outside it')
     cap = args.cap or plan.cap
-    engine = preflight.run(args.use_api_key, os.environ, sys.stderr)         # 4. exit 4
+    engine = preflight.select(args, getattr(plan, 'provider', 'claude'))         # 4. exit 4
     return execute(plan, engine, run_dir, skill_dir, cap, layout(skill_dir, bool(args.skill)),
                    default_out=default_out)                                # 5, 6

@@ -9,6 +9,38 @@ In this skill, 'Pete' means the person you're working with.
 
 Deep Insight runs multi-pass analysis. (This skill was named multi-pass-analysis until 2026-11-17; the old name and phrasings still trigger it.)
 
+## Before a new analysis
+
+For a clear question, use the user's words unchanged. Skip coaching if the user
+wants to proceed as written. For a repeat run or an approved rerun, use the
+existing plan and pass without reopening intake.
+
+If a broad goal leaves several ways to read the documents, your entire first
+reply is one brief, neutral clarifying question. Offer a specific comparison
+grounded in the user's words or a broader scan. Never assume a trend. Stop and
+wait for the user's answer before asking for documents, opening a folder,
+taking inventory, proposing passes or planning. Do nothing else in that turn.
+
+After the answer, keep the original goal. If the user supplied a complete
+research question, preserve it unchanged. If the reply gives a topic,
+preference or fragment, combine it with the original goal to write one
+self-contained question the documents can answer. Include the population,
+topic, timeframe and comparison the user specified. End with a question mark.
+Use that question in the plan and in `--question`. Never paste the fragment
+there or just add a question mark to it. Leave the outcome open.
+
+If the user skips clarification, keep their scope. Use “none, exploratory”
+unless the user supplies a hypothesis or asserts a claim.
+Show the goal, question and hypothesis with the proposed
+passes. If the user edits the question, update the draft pass names, definitions,
+inclusions, exclusions and links to goal parts before the existing approval.
+Keep the three fixed passes. No separate approval for the question is needed.
+
+The report should stand on its own. Connect the approved question to the goal
+with dated quotes where available, contrary examples and gaps. Mark missing periods as gaps.
+Testing an association with an external measure requires matching data and
+statistical analysis. A pattern in the text alone cannot establish causation.
+
 ## The idea
 
 Ask one question across a big corpus and you get the average. The model reports
@@ -141,13 +173,8 @@ and record the result with that method.
   installed: **Mode B, Gemini Notebook route** (below). Only when he asks; never
   because `nlm` happens to be signed in. Outside Claude Code, use Mode A.
 
-**Ask for the goal first**: "What's your goal?", meaning what Pete wants to do
-with what the pile shows (a case to make, a decision to take, a story to check).
-Then ask only for what's still missing, all in one message: the question and the
-hypothesis ("none, exploratory" is fine) only when the goal doesn't already give
-them, and which documents. When the goal gives them, write them out from the goal
-and show them with the pass list, so his approval covers them. "No goal, just the
-question" is a valid answer and runs the skill as before. Get the expected
+Ask only for missing essentials. If neither a goal nor a question was supplied,
+ask what the user wants to learn. A question alone is enough. Get the expected
 document list or count from Pete or from the source itself, not from what you
 happen to find.
 
@@ -327,6 +354,13 @@ counts: verified, unverified, not checked.
 ```
 
 ## Mode B: run it now
+
+The single-flag examples below apply only when the user provides one input.
+When both a goal and a question are available, pass both to the runner in one
+command. For exploratory work, use
+`plan <folder> --goal "..." --question "..." --hypothesis "none, exploratory"`.
+Use the user's hypothesis when supplied. Apply edits to the question and
+affected passes in the same editable plan before approval.
 
 **When this skill came with its runner (Claude Code).** This skill's folder is
 the base directory Claude Code shows when the skill loads. If

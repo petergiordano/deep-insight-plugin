@@ -1,0 +1,17 @@
+{
+  "name": "deep-insight-local",
+  "plugins": [
+    {
+      "name": "deep-insight",
+      "source": {
+        "source": "local",
+        "path": "./codex/plugins/deep-insight"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

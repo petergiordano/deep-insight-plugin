@@ -1,8 +1,8 @@
 # Privacy
 
 Deep Insight collects nothing for its developer. It has no analytics, no tracking, no crash reporting,
-no server of ours and no account with us. It is a set of instructions and small scripts that run inside
-your own Claude account, and on your own computer if you use Path 2.
+no server of ours and no account with us. You use your own Claude or ChatGPT account.
+Claude Code and Codex also run scripts on your Mac.
 
 What it does with your documents depends on where you run it and which AI services you choose. This
 page lists each case.
@@ -25,6 +25,17 @@ documents you analyze. Deep Insight never writes into that folder.
   ([Claude Code data usage](https://code.claude.com/docs/en/data-usage)). That's Claude Code, not Deep
   Insight.
 
+**Codex on a Mac (experimental).** Use only public or made-up test files. During planning,
+the runner sends OpenAI your question, relative filenames (including those of unread files),
+reasons for skipping files and opening excerpts from readable files. This happens even if you
+never approve the full run. Analysis sends document text and quotes. Your Mac keeps the plan and a run folder with the report, receipts, logs and full
+text copies of the documents read. Treat that folder like the originals.
+
+Each model call starts a fresh Codex process with a temporary home and a link to your existing
+sign-in file. The runner requests an ephemeral thread with no tools. We checked the tool list in
+a local test and saw no tool use in separate live tests. We didn't inspect the live requests or
+verify what OpenAI retains. Your main Codex conversation has its own history.
+
 **Gemini Notebook route (optional, Path 2 only).** Gemini Notebook was called NotebookLM until July 2026,
 and asking for "using NotebookLM" still works. It runs only when you ask for it by name. It uploads your
 documents to a Gemini Notebook notebook in your Google account, keeps that notebook, and saves text copies
@@ -34,7 +45,9 @@ in `nlm/` in your working folder.
 
 | Who | What they get | When |
 |---|---|---|
-| **Anthropic** (Claude) | Your documents, questions and results | Always: Claude does the reading |
+| **Anthropic** (Claude) | Your documents, questions and results | Paths 1 and 2 |
+| **OpenAI** (Codex) | Your question, relative filenames, skip reasons, opening excerpts, document text and results | When you use the Codex plugin |
+| **npm registry** | A package download request | When you install the pinned Codex CLI with npm |
 | **Public websites** | A plain request for a page, with no sign-in and nothing else sent | Only to check a quote taken from that page |
 | **GitHub** | A download request | When you install or update |
 | **Google** (Gemini Notebook, formerly NotebookLM) | Your documents and the questions asked of them | Only on the Gemini Notebook route, when you ask for it |
@@ -48,6 +61,9 @@ Deep Insight sends data to no one else.
 - **Path 2:** delete `deep-insight-plan.md` and each `deep-insight-run-…` folder. If you ran without
   the runner, also delete `passes/`, `pasted/`, `miss-check/`, `quotes.json` and `multi-pass-grid.md`
   from the folder where you started Claude Code.
+- **Codex:** delete the plan and the run folder you chose, including its copies and reruns. Review the
+  chat history in your Codex client. [Removing the plugin](CODEX-INSTALL.md#remove-the-plugin)
+  leaves your analysis files in place.
 - **Gemini Notebook route:** delete `nlm/` from your working folder, and delete the notebook in Gemini Notebook.
 - **Terminal shortcut:** if you installed it, delete `~/.local/bin/deep-insight`.
 - **The plugin itself:** remove it in Claude (Path 1) or with Claude Code's plugin commands (Path 2).
@@ -70,6 +86,8 @@ you use a personal account or a school or work account. Check the provider's own
 Checked on 2026-12-07. Providers change these terms; their pages are the authority, not this one.
 
 ## Sensitive documents
+
+Keep these out of the [Codex preview](CODEX-INSTALL.md), including private filenames and prompts.
 
 Before you give any AI tool interview transcripts, unpublished research, records about people or
 anything confidential:
