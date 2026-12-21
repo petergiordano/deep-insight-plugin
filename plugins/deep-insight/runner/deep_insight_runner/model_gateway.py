@@ -1,4 +1,4 @@
-"""The one place a model is called: `claude -p` with the isolation flags (spec 5.3).
+"""Route each call through the provider selected at preflight.
 
 `call_model(call_id, model, prompt, schema)` sends the prompt on stdin, in the allowlisted child
 environment the pre-flight built, with DEEP_INSIGHT_CALL_ID set, and returns a `Reply`. It never
@@ -149,10 +149,15 @@ def classify(code: int, stdout: str) -> Dict[str, Any]:
 
 def call_model(call_id: str, model: str, prompt: Union[str, bytes], schema: Optional[Dict[str, Any]] = None,
                *, engine: Optional[Engine] = None) -> Reply:
-    """One isolated `claude -p` call. The prompt goes on stdin, never in an argument."""
+    """One isolated model call. Prompts travel over stdin, never in arguments."""
     engine = engine or _ENGINE
     if engine is None:
         raise RuntimeError('model_gateway.configure() was not called after the pre-flight')
+    if engine.provider == 'codex':
+        from . import codex_engine
+        return codex_engine.call_model(engine, call_id, model, prompt, schema, _timeout())
+    if engine.provider != 'claude':
+        raise ValueError('Unknown model provider')
     data = prompt.encode('utf-8') if isinstance(prompt, str) else prompt
     argv = argv_for(engine, model, schema)
     start = time.time()

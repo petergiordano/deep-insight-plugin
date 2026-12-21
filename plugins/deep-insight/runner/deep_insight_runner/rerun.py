@@ -13,7 +13,6 @@ import hashlib
 import shlex
 import json
 import os
-import sys
 import time
 from pathlib import Path
 
@@ -47,7 +46,7 @@ def main(args) -> int:
     """Startup order (spec r7.3 §1.2): arguments, skill check, run-folder check, pre-flight, then
     reruns/<PASS>-<n>/ (its path is stdout's first line), then the first analytic call. Nothing
     before that touches the run folder."""
-    from . import planfile, preflight, report
+    from . import planfile, preflight, report, rules
     from .startup import Progress, load_rules, skill_check, stop
     name = args.pass_name
     if args.widen is not None and name not in EDGE_PASSES:
@@ -75,10 +74,11 @@ def main(args) -> int:
     plan_md = run_dir / 'plan.md'
     if hashlib.sha256(plan_md.read_bytes()).hexdigest() != record.get('plan_sha256'):
         _refuse(run_dir, 'plan.md changed since the run')
+    command = rules.command(getattr(args, 'engine', 'claude'))
     made_with = (f'. It was made with the skill at {record.get("skill_dir") or "an unrecorded folder"} '
                  f'(SKILL.md sha256 {str(record.get("skill_md_sha256") or "unrecorded")[:12]}, '
                  f'{record.get("runner_version") or "an unrecorded runner"}). To re-run it, point --skill at a '
-                 f'copy of that skill: deep-insight rerun {shlex.quote(str(run_dir))} --pass {name} --skill <that '
+                 f'copy of that skill: {command} rerun {shlex.quote(str(run_dir))} --pass {name} --skill <that '
                  f'folder>; or '
                  f'start a new run of its plan with the current skill')   # review final sweep #5
     if loaded.digest != record.get('rules_digest'):
@@ -102,7 +102,15 @@ def main(args) -> int:
     except (OSError, ValueError, AttributeError, TypeError):
         _refuse(run_dir, 'its grid.json cannot be read')
 
-    engine = preflight.run(args.use_api_key, os.environ, sys.stderr)    # exit 4
+    provider = getattr(plan, 'provider', 'claude')
+    previous = record.get('engine', {})
+    if not isinstance(previous, dict) or previous.get('provider', 'claude') != provider:
+        _refuse(run_dir, 'the recorded engine differs from the plan')
+    engine = preflight.select(args, provider)
+    if provider == 'codex' and (record.get('account') != engine.account_record()['account']
+                                     or previous.get('auth_method') != engine.auth_method
+                                     or previous.get('mode') != engine.mode):
+        _refuse(run_dir, 'the Codex sign-in method or billing mode changed')
 
     cap = args.cap or record.get('cap') or plan.cap
     start = time.time()
@@ -153,7 +161,9 @@ def _rerun(run_dir, out, label, name, n, spec, plan, engine, skill_dir, cap, sta
             flag_lifted = bool(was) and not state.edges[0].flagged
         write_json(out / 'rerun.json', {'runner_version': RUNNER_VERSION, 'command': 'rerun', 'pass': name,
                                         'label': label, 'widen': args.widen, 'cap': cap, 'started': iso(start),
-                                        'finished': iso(time.time()), 'account': engine.payer,
+                                        'finished': iso(time.time()), **engine.account_record(),
+                                        'engine': {'provider': engine.provider, 'version': engine.version,
+                                                   'mode': engine.mode, 'auth_method': engine.auth_method},
                                         'skill_path': str(skill_dir),
                                         'scripts_sha256': checkers.script_hashes(skill_dir)})
         pkg = {'name': label, 'dir': out, 'pass': name, 'widen': args.widen,

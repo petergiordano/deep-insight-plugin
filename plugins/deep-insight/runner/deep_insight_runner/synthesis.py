@@ -266,6 +266,11 @@ def brief(plan, grid: Dict[str, Any], ledger: Ledger, flags: List[str],
         lines += ['']
     lines += [
         '## What to return',
+        '- Answer the approved question in the opening summary and explain how far it addresses the goal.',
+        '  For comparisons over time, cite dated evidence where available and include contrary examples.',
+        '  Report missing years or undated evidence as gaps. Never infer no change from missing coverage.',
+        '  A pattern in text alone establishes neither statistical association with an external measure',
+        '  nor causation. Say when a comparison still needs matched data and statistical analysis.',
         '- Cite quotes only by their ids in square brackets below. Never write a quote out; code inserts it.',
         '- ' + QUOTE_RULE,
         f'- goal_parts: one entry per goal part ({", ".join(g.id for g in parts) or "none"}), each with the '
@@ -1113,7 +1118,7 @@ def resolve_flag(flag_id: str, record: Dict[str, Any]) -> List[str]:
 def judge_scope(submit: Callable, plan, record: Dict[str, Any], ledger: Ledger, attempt: int):
     """One scope call. Returns ({entry key: reason} for entries the synthesis holds, or None on failure, reply)."""
     obj, reply = call(submit, plan, scope_brief(record, ledger), attempt, step='scope', schema='ScopeFlags',
-                      model=SCOPE_MODEL)
+                      model=plan.model_for('scope') if getattr(plan, 'provider', 'claude') == 'codex' else SCOPE_MODEL)
     if obj is None:
         return None, reply
     flags: Dict[str, str] = {}

@@ -81,6 +81,7 @@ MODEL_KEY_FOR_STEP = {
 }
 DEFAULT_MODELS = {'plan': 'opus', 'baseline': 'opus', 'extract': 'sonnet', 'judge': 'sonnet',
                   'synthesis': 'opus'}
+CODEX_MODEL = 'gpt-6.2-sol'
 MODEL_ALIASES = ('opus', 'sonnet', 'haiku')
 DEFAULT_CAP = 6
 DEFAULT_SEED = 42
@@ -138,7 +139,7 @@ def write_json(path: Path, data: Any) -> None:
 @dataclass
 class Engine:
     """What the pre-flight established. Only `model_gateway` and `preflight` read `env`."""
-    claude: str                       # absolute path of the `claude` binary
+    claude: str                       # CLI path, legacy field name for positional callers
     env: Dict[str, str]               # the child environment allowlist (spec 5.2), no call id
     mode: str                         # 'subscription' or 'api_key'
     payer: str                        # for the Run record: 'subscription' / 'API key from the environment'
@@ -146,6 +147,12 @@ class Engine:
     auth_method: str = ''             # from `claude auth status`
     key_source: str = 'none'          # apiKeySource from the pre-flight call's init message
     notices: List[str] = field(default_factory=list)   # already printed; repeat in report/run.json
+    provider: str = 'claude'
+
+    def account_record(self):
+        if self.provider == 'codex':
+            return {'account': 'ChatGPT sign-in', 'billing_verified': False}
+        return {'account': self.payer}
 
 
 @dataclass
@@ -300,6 +307,8 @@ class Plan:
     hypothesis_parts: List[GoalPart] = field(default_factory=list)   # H1a, H1b...; empty = one part, H1
     inventory: Optional[Inventory] = field(default=None, metadata={'transient': True})
     rules: Optional[Rules] = field(default=None, metadata={'transient': True})
+
+    provider: str = 'claude'
 
     def hypothesis_ids(self) -> List[str]:
         return [p.id for p in self.hypothesis_parts] or [HYPOTHESIS_ID]

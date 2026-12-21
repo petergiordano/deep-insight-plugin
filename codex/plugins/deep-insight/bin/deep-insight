@@ -1,0 +1,51 @@
+#!/bin/sh
+# Deep Insight launcher (SPEC-DI-08 6A.1). Runs the runner installed beside this file, never one
+# found elsewhere: it finds its own real folder from $0 (following symlinks, since Claude Code does
+# not pass CLAUDE_PLUGIN_ROOT to Bash), then starts Python in isolated mode (-I: no working folder,
+# no script folder, no PYTHON* variables, no user site-packages on sys.path) without writing
+# bytecode (-B), so nothing in the caller's folder can stand in for the runner and the installed
+# copy never changes. It never changes folder, so relative paths keep their meaning.
+# W10: on Windows (Git Bash) `python3` is often missing or is the Microsoft Store placeholder, so it
+# tries python3, then `py -3`, then python, and takes the first that is Python 3.9 or newer. None:
+# exit 4 with a hint for each OS. Folder names come from shell expansion, not dirname, so a bare
+# PATH can't break it.
+dir_of() {
+    case $1 in
+        */*) d=${1%/*}; [ -n "$d" ] || d=/ ;;
+        *) d=. ;;
+    esac
+    # Windows only (OS=Windows_NT, which Git Bash inherits): a program may pass $0 with backslashes.
+    if [ "$d" = . ] && [ "${OS-}" = Windows_NT ]; then
+        case $1 in *\\*) d=${1%\\*} ;; esac
+    fi
+    printf '%s\n' "$d"
+}
+self=$0
+while [ -h "$self" ]; do
+    link=$(readlink "$self")
+    case $link in
+        /*) self=$link ;;
+        *) self=$(dir_of "$self")/$link ;;
+    esac
+done
+here=$(CDPATH= cd -P -- "$(dir_of "$self")" && pwd) || {
+    echo "deep-insight: can't find the plugin folder from $0" >&2
+    exit 4
+}
+root=$(dir_of "$here")
+fits() {
+    "$@" -I -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' >/dev/null 2>&1
+}
+if command -v python3 >/dev/null 2>&1 && fits python3; then
+    exec python3 -I -B "$root/runner/bootstrap.py" "$@"
+fi
+if command -v py >/dev/null 2>&1 && fits py -3; then
+    exec py -3 -I -B "$root/runner/bootstrap.py" "$@"
+fi
+if command -v python >/dev/null 2>&1 && fits python; then
+    exec python -I -B "$root/runner/bootstrap.py" "$@"
+fi
+echo "deep-insight needs Python 3.9 or newer, and none was found (tried python3, py -3 and python)." >&2
+echo "On Windows, install Python from python.org and tick \"Add python.exe to PATH\" (the Microsoft Store placeholder doesn't count)." >&2
+echo "On a Mac, install Apple's Command Line Tools (xcode-select --install)." >&2
+exit 4

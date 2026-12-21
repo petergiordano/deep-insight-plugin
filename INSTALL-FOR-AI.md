@@ -1,4 +1,7 @@
-# Install Deep Insight: steps for the AI
+# Install Deep Insight in Claude Code
+
+For Codex on macOS, stop here and follow [the Codex instructions](CODEX-INSTALL.md).
+Use only public or made-up test material with the experimental Codex plugin.
 
 You are an AI assistant, and the user has asked you to install or update the Deep Insight plugin. Follow
 these steps in order. This beta is for macOS only.

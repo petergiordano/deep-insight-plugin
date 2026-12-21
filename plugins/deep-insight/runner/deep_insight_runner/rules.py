@@ -69,10 +69,21 @@ def skill_layout(arg: Optional[str]) -> str:
     return found[1]
 
 
+def command(provider: str) -> str:
+    if provider != 'codex':
+        return 'deep-insight'
+    import shlex
+    launcher = _root() / 'bin' / 'deep-insight'
+    name = shlex.quote(str(launcher)) if launcher.is_file() else 'deep-insight'
+    return name + ' --engine codex'
+
+
 def plugin_version() -> str:
     """plugin.json's version when this runner runs from a plugin tree (<root>/.claude-plugin/plugin.json
     exists), else 'not installed as plugin' (CONTRACT item 21)."""
     manifest = _root() / '.claude-plugin' / 'plugin.json'
+    if not manifest.is_file():
+        manifest = _root() / 'plugin.json'
     try:
         version = json.loads(manifest.read_text(encoding='utf-8')).get('version')
     except (OSError, ValueError, AttributeError):

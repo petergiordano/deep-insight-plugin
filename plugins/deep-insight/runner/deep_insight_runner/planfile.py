@@ -14,7 +14,7 @@ from typing import Dict, List, Optional, Tuple
 
 from . import inventory as inventory_mod
 from . import rules as rules_mod
-from .contracts import (DEFAULT_CAP, DEFAULT_MODELS, DEFAULT_SEED, FIXED_PASSES, HYPOTHESIS_PART_RE, RESERVED_PASS,
+from .contracts import (CODEX_MODEL, DEFAULT_CAP, DEFAULT_MODELS, DEFAULT_SEED, FIXED_PASSES, HYPOTHESIS_PART_RE, RESERVED_PASS,
                         MODEL_ALIASES, MODEL_KEYS,
                         PLAN_FORMAT, EnvironmentMissing, GoalPart, Inventory, PassSpec, Plan, PlanRefused,
                         Rules, RunnerError)
@@ -22,7 +22,7 @@ from .contracts import (DEFAULT_CAP, DEFAULT_MODELS, DEFAULT_SEED, FIXED_PASSES,
 HEADINGS = ('Documents', 'Goal', 'Goal parts', 'Question', 'Hypothesis', 'Settings', 'Passes', 'Unresolved')
 EDITABLE = ('Goal', 'Goal parts', 'Question', 'Hypothesis', 'Settings', 'Passes', 'Unresolved')
 DOC_KEYS = ('folder', 'expected', 'inventory-digest', 'rules-digest')
-SETTING_KEYS = ('baseline', 'models', 'cap', 'sample-seed')
+SETTING_KEYS = ('engine', 'baseline', 'models', 'cap', 'sample-seed')
 CUSTOM_KEYS = ('serves', 'definition', 'counts', 'does not count')
 FIXED_KEYS = ('also_excludes', 'examples')
 NO_GOAL = 'none, just the question'
@@ -62,10 +62,9 @@ def count_context_warning(p: PassSpec) -> Optional[str]:
 # letter (H1a, H1b; H2 is that form too, and the check below refuses it). Any other "- X: y" line is hypothesis
 # prose, as it was before parts existed.
 HYP_PART_LINE = re.compile(r'^-\s*(H\d+[A-Za-z]?)\s*:\s*(.+)$')
-def is_model(name: str) -> bool:
-    """Only the CLI's three model aliases. A full model id isn't accepted: nothing here can check that
-    an id exists, and an unknown one would reach analytic calls instead of refusal 8."""
-    return name in MODEL_ALIASES
+def is_model(name: str, provider: str = 'claude') -> bool:
+    """Accept only models qualified for the selected engine."""
+    return name == CODEX_MODEL if provider == 'codex' else name in MODEL_ALIASES
 
 
 def norm(text: str) -> str:
@@ -89,12 +88,13 @@ def render(*, folder: Path, inventory: Inventory, expected_text: str, rules_dige
            hypothesis: str, hypothesis_given: bool, baseline: bool, passes: List[PassSpec],
            unresolved: List[str], models: Optional[Dict[str, str]] = None, cap: int = DEFAULT_CAP,
            seed: int = DEFAULT_SEED, written_at: Optional[str] = None,
-           hypothesis_parts: Optional[List[GoalPart]] = None) -> str:
+           hypothesis_parts: Optional[List[GoalPart]] = None, provider: str = 'claude') -> str:
     written_at = written_at or datetime.now(timezone.utc).isoformat(timespec='seconds')
-    models = models or DEFAULT_MODELS
+    models = models or (dict.fromkeys(MODEL_KEYS, CODEX_MODEL) if provider == 'codex' else DEFAULT_MODELS)
+    command = rules_mod.command(provider)
     L = ['# Deep Insight plan',
          f'<!-- {PLAN_FORMAT}, written {written_at}. Edit the parts marked (editable). '
-         'Then: deep-insight run <this file> -->', '',
+         f'Then: {command} run <this file> -->', '',
          '## Documents',
          f'folder: {folder}',
          f'expected: {expected_text} (editable)',
@@ -112,6 +112,7 @@ def render(*, folder: Path, inventory: Inventory, expected_text: str, rules_dige
         L.append('<!-- one claim per part, each tested on its own: - H1a: text. Edit, merge or drop them. -->')
         L += [f'- {p.id}: {p.text}' for p in hypothesis_parts]
     L += ['', '## Settings (editable)',
+          *(['engine: codex'] if provider == 'codex' else []),
           f'baseline: {"on" if baseline else "off"}',
           'models: ' + ', '.join(f'{k}={models[k]}' for k in MODEL_KEYS),
           f'cap: {cap}', f'sample-seed: {seed}', '',
@@ -341,7 +342,11 @@ def load(path, skill_dir) -> Plan:
     baseline_val = str(settings.get('baseline', 'on')).strip().lower()
     if baseline_val not in ('on', 'off'):
         problems.append(f'## Settings: `baseline: {baseline_val}` must be on or off')
-    models = dict(DEFAULT_MODELS)
+    provider = settings.get('engine', 'claude')
+    if provider not in ('claude', 'codex'):
+        problems.append('## Settings: engine must be claude or codex')
+    allowed = (CODEX_MODEL,) if provider == 'codex' else MODEL_ALIASES
+    models = dict.fromkeys(MODEL_KEYS, CODEX_MODEL) if provider == 'codex' else dict(DEFAULT_MODELS)
     for item in [x.strip() for x in str(settings.get('models', '')).split(',') if x.strip()]:
         if '=' not in item:
             problems.append(f'## Settings: models entry `{item}` must be key=model')
@@ -349,8 +354,8 @@ def load(path, skill_dir) -> Plan:
         k, v = (x.strip() for x in item.split('=', 1))
         if k not in MODEL_KEYS:
             problems.append(f'## Settings: unknown models key `{k}` (keys: {", ".join(MODEL_KEYS)})')
-        elif not is_model(v):
-            problems.append(f'## Settings: unknown model `{v}` for {k} (use {", ".join(MODEL_ALIASES)})')
+        elif not is_model(v, provider):
+            problems.append(f'## Settings: unknown model `{v}` for {k} (use {", ".join(allowed)})')
         else:
             models[k] = v
     cap = DEFAULT_CAP
@@ -481,7 +486,7 @@ def load(path, skill_dir) -> Plan:
     if problems:
         raise PlanRefused(f'the plan {path} was refused; nothing was run:', [f'- {p}' for p in problems])
 
-    return Plan(path=path, sha256=hashlib.sha256(data).hexdigest(), written_at=written_at, folder=folder.resolve(),
+    return Plan(provider=provider, path=path, sha256=hashlib.sha256(data).hexdigest(), written_at=written_at, folder=folder.resolve(),
                 expected=expected, expected_missing=missing_names,
                 inventory_digest=doc_vals.get('inventory-digest', '').strip(),
                 rules_digest=doc_vals.get('rules-digest', '').strip(), goal=goal, goal_parts=parts,

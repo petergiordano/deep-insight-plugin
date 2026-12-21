@@ -1,6 +1,6 @@
 {
   "name": "deep-insight",
-  "version": "0.1.6",
+  "version": "0.1.7-beta.1",
   "description": "Deep Insight: run several narrow passes over a pile of documents, each pulling verbatim quotes into a grid, then synthesize across the grid instead of giving the average answer.",
   "author": {
     "name": "Peter Giordano"
