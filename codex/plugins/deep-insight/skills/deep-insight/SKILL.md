@@ -45,7 +45,7 @@ statistical analysis. A pattern in the text alone cannot establish causation.
 
 This experimental macOS build uses ChatGPT sign-in and a separate Codex app-server for each model call. Use only public or made-up files. Results and copies remain in the run folder.
 
-Use the bundled executable at `../../bin/deep-insight` relative to this skill folder. Resolve the absolute path, run it with `--version` and confirm this skill folder appears. Use the pinned Codex CLI in CODEX_BIN. If a prerequisite fails, show the error and stop. Never substitute another provider or use an API key.
+Use the bundled executable at `../../bin/deep-insight` relative to this skill folder. Resolve the absolute path, run it with `--version` and confirm this skill folder appears. Use the pinned CLI in CODEX_BIN. If unset, prefix runner commands with `CODEX_BIN="$HOME/deep-insight-preview/cli/node_modules/.bin/codex"` for the standard preview install. For a custom install, ask for its pinned CLI path if needed. If a prerequisite fails, show the error and stop. Never substitute another provider or use an API key.
 
 Before opening the folder or running `plan`, tell the user that planning sends OpenAI their question, relative filenames (including those of unread files), reasons for skipping files and opening excerpts from readable files before they approve the full run. The full run sends document text and quotes to OpenAI. Decline private material, including private filenames and questions. If you're unsure whether the files, filenames and question are public or made up, ask the user to confirm and wait for their answer before proceeding.
 

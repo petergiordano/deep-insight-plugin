@@ -24,8 +24,22 @@ Using Claude? [Watch the two-minute video](https://github.com/petergiordano/deep
 
 Prefer to read? [The Deep Insight explainer](https://claude.ai/artifact/MNwgz1PyPS5UUE9pfdY94m) shows where Deep Insight fits next to chat assistants and company data agents, and walks through a test on a 1,000-document pile.
 
-**Using Codex on a Mac?** [Try the experimental Codex plugin](CODEX-INSTALL.md) without Claude.
-Use made-up examples or public test files only. Keep private documents out of this preview.
+**Using Codex on a Mac?** [Set up the experimental Codex plugin](CODEX-INSTALL.md) once.
+Then type `$deep-insight` in a new chat. Use only public or fictional questions, filenames and documents.
+
+## Start with a rough question
+
+> `$deep-insight` I have seven years of fictional governors’ speeches. I want to see how their rhetoric relates to a democracy index.
+
+Deep Insight asks one question before looking at your files. You can choose a broad scan or name a topic.
+Answer “Elections” and the question might become “How did the governors’ election rhetoric vary with the democracy index over those seven years?”
+
+If you already have a precise question, Deep Insight keeps your wording. Review the proposed readings
+before approving the full run. You get a standalone report, a table showing what each document contributed,
+and links back to the exact passages. The report flags conflicting evidence and gaps.
+
+In Claude, ask for Deep Insight by name. In Codex, use the explicit `$deep-insight` command.
+Plain prose can lead Codex to inspect a folder before it asks you a question.
 
 ## When to use it
 
@@ -174,9 +188,7 @@ what you expect.
 - "Run Deep Insight on these documents. My question is: ..."
 - "Make me a Deep Insight prompt for Gemini Notebook (or NotebookLM) about ..."
 
-If you have a broad goal, Deep Insight asks one short question and waits for your answer.
-You can keep the scope broad or name a comparison. If you already have a question, it keeps
-your wording. Edit the question and proposed passes in the plan before approving the full run.
+Edit the question and proposed passes in the plan before approving the full run.
 
 Planning can send filenames and excerpts to your provider before you approve the run.
 For the Codex preview, keep your question, filenames and documents public or made up.
