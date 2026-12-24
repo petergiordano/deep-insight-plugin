@@ -52,7 +52,7 @@ Deep Insight shows you the quote behind every claim.
 
 **You need Deep Insight when you need**
 - every quote checked word for word against its source, and every inference marked as one
-- the single line in one document out of 30 that a summary drops
+- the single line in one document out of 300 that a summary drops
 - the evidence against your story, set beside it
 - an answer you'll stand behind in front of a board, a customer or a class
 
@@ -62,18 +62,19 @@ Deep Insight shows you the quote behind every claim.
 | **Good enough** | Ask a chat assistant | A notebook or search tool |
 
 **Eight examples where Deep Insight is the best choice**
-- **Pricing call:** 25 customer interviews. Who would pay more, who said they'd leave, and why?
-- **Renewal case:** 30 project documents. What did we do for this customer that no other vendor could?
-- **Due diligence:** a startup's data room. Where do the deck's claims disagree with the contracts and the numbers?
-- **Literature review:** 40 papers. Where do these studies disagree, and what can't each sample support?
+- **Pricing decision:** 1,000+ customer interviews. Who would pay more, who said they'd leave, and why?
+- **Renewal case:** 300+ project documents. What did we do for this customer that no other vendor could?
+- **Due diligence:** a startup's data room with thousands of documents. Where do the deck's claims disagree with the contracts and the numbers?
+- **Literature review:** 400 papers. Where do these studies disagree, and what can't each sample support?
 - **Win-loss:** a year of sales call notes. Why do we lose deals?
 - **Survey answers:** 600 free-text responses. What did only a few people say that we should act on?
 - **Competitor teardown:** reviews, release notes and forum posts on three competitors. What do their customers complain about that we could fix?
 - **Repeat incidents:** a year of postmortems. Which cause keeps coming back under different names?
 
-Path 1 takes up to 20 files in a chat. The interviews, project documents and papers above are bigger
-piles than that, and so is a data room or a year of notes or postmortems: run those on Path 2, or try
-Path 1 first on 20 of them. See **How many files?** under Path 1.
+Most of these piles are far bigger than the 20 files a Path 1 chat takes, so run them on Path 2. To
+learn how Deep Insight works first, try Path 1 on 20 of your files. Treat that as practice: 20 files can't tell
+you what the rest say. For hundreds of long documents or more, read
+[Choosing a route for a very large pile](#choosing-a-route-for-a-very-large-pile) before you start.
 
 Claude offers two ways to get it. Path 1 needs no Terminal and suits a pile of up to 20 files. Path 2
 reads a whole folder on a Mac, for anything bigger.
@@ -138,13 +139,26 @@ files (`.vtt`) as PDF or text first.
 **PDFs on Path 2** need Poppler (`brew install poppler`). Without it, PDFs are skipped and marked
 NOT READ. The install prompt asks you about it.
 
-### Optional: Gemini Notebook for very large piles
+### Choosing a route for a very large pile
 
-Skip this unless you're running Deep Insight on a very large pile, such as several hundred long
-documents, where a full read would use up too much of your Claude plan. With this route Gemini Notebook does
-the bulk reading on Google's side, and Claude checks every quote it returns. The cost: Gemini Notebook looks
-up passages instead of reading every page, so a "nothing found" is less certain. Below that size, the
-default full read is better.
+**Start with the default full read.** Claude reads every document in every pass, so the total amount of
+text matters more than the number of files. The largest pile we've measured was 1,000 short documents,
+about 830 KB of text in all, and Claude read every one. Hundreds of interviews, reports or papers can hold
+far more text than that.
+
+**Try a sample first.** Run 20 to 50 typical documents and check how much of your Claude plan that used.
+Then pick a route for the whole pile:
+
+- **Your plan can cover it:** stay with the full read. It's the more thorough route.
+- **It would use too much of your plan:** use Gemini Notebook, below, or split the pile and run the parts
+  separately. Each part gets its own report, so compare the reports yourself.
+
+### Optional: Gemini Notebook for the bulk reading
+
+With this route Gemini Notebook does the bulk reading on Google's side, and Claude checks every quote it
+returns. The cost: Gemini Notebook looks up passages instead of reading every page, so a "nothing found" is
+less certain. We've tested this route only on small piles, so check a sample of its results before you rely
+on them.
 
 It needs Path 2, [uv](https://docs.astral.sh/uv/) (`brew install uv`), and the unofficial `nlm` tool,
 which signs in to your Google account:
